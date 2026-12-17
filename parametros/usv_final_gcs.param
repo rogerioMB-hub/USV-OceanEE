@@ -1,4 +1,4 @@
-# USV OceanEE - IFRS Campus Rio Grande - ArduRover (Pixhawk 2.4.8)
+# USV OceanEE - FURG (Oceanologia) em parceria com o IFRS Campus Rio Grande - ArduRover (Pixhawk 2.4.8)
 # Arquivo: usv_final_gcs.param
 # Versao: v5 (2026-12-17)
 # Descricao: EM USO (enviada por WhatsApp em 17/12; falta teste na agua). Failsafe de telemetria ativo (10 s, Hold) e rampa moderada.

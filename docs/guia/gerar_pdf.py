@@ -27,7 +27,7 @@ capa=f'''<section class="capa">
 <div class="t2">Barco não tripulado com Pixhawk 2.4.8 e ArduRover</div>
 <img src="file://{R}/docs/img/usv-lagoa-dos-patos.jpg">
 <div class="leg">Navegando na Lagoa dos Patos, em frente ao Museu Oceanográfico da FURG</div>
-<div class="t3">IFRS Campus Rio Grande · em parceria com a FURG (Oceanologia)</div>
+<div class="t3">FURG (Oceanologia) · em parceria com o IFRS Campus Rio Grande</div>
 <div class="t4">Material de apoio para operação e estudo · versão de 17/12/2026</div>
 </section>'''
 css='''
