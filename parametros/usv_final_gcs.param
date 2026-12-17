@@ -1,7 +1,7 @@
 # USV OceanEE - FURG (Oceanologia) em parceria com o IFRS Campus Rio Grande - ArduRover (Pixhawk 2.4.8)
 # Arquivo: usv_final_gcs.param
 # Versao: v5 (2026-12-17)
-# Descricao: EM USO (enviada por WhatsApp em 17/12; falta teste na agua). Failsafe de telemetria ativo (10 s, Hold) e rampa moderada.
+# Descricao: PROPOSTA 1, pos-ensaio (enviada por WhatsApp em 17/12; falta teste em bancada e na agua). Corrige rampa e potencia. Failsafe de telemetria ativo (10 s, Hold) e rampa moderada.
 # Mudou de v2 (passando pelas versoes intermediarias v3 e v4, removidas): MOT_THR_MAX 80->100, MOT_SLEWRATE 100->250, FS_GCS_TIMEOUT 5->10, RC5_OPTION 153->0 (CH5 so troca modo).
 # Failsafes: radio (CH2 < 950 us por 1,5 s -> Hold), telemetria (10 s -> Hold), bateria (< 8 V -> RTL). Rampa MOT_SLEWRATE 250 %/s.
 # Radio: SwD no CH5 (Functions setup > Aux. channels > Channel 5 = SwD). Cima = Manual, baixo = RTL.

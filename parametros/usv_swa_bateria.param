@@ -1,6 +1,6 @@
 # USV OceanEE - FURG (Oceanologia) em parceria com o IFRS Campus Rio Grande - ArduRover (Pixhawk 2.4.8)
 # Arquivo: usv_swa_bateria.param
-# Versao: v6 (2026-12-17) - PROPOSTA PARA TESTE (substitui a v5 depois de testada)
+# Versao: v6 (2026-12-17) - PROPOSTA 2 PARA TESTE (mais potencia, controle e seguranca)
 # Descricao: v5 + chave SwA com limitador de potencia 80%/100% + failsafe de bateria para LiFePO4 4S com BMS.
 # Mudou de v5 (parametros): BATT_LOW_VOLT 8->12.0 (3,0 V/celula), BATT_CRT_VOLT 0->11.2 (2,8 V/celula),
 #   BATT_FS_LOW_ACT 1(RTL)->2(Hold), BATT_FS_CRT_ACT 0(nada)->1(RTL).

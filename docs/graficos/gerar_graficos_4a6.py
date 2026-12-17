@@ -13,9 +13,9 @@ def ramp(t, start, target, slew, cap):
     return np.clip(v, min(start,target), max(start,target))
 t=np.linspace(0,2,401)
 fig,ax=plt.subplots(1,2,figsize=(11,4.4))
-cases=[('v2 (ensaio): rampa 100 %/s, teto 80%',100,80,GR,'--'),
-       ('v5 (em uso): rampa 250 %/s, teto 100%',250,100,B,'-'),
-       ('v6 com SwA em 80%: rampa 250 %/s, até 80%',250,80,G,'-.')]
+cases=[('v2 (em uso): rampa 100 %/s, teto 80%',100,80,GR,'--'),
+       ('v5 (proposta 1): rampa 250 %/s, teto 100%',250,100,B,'-'),
+       ('v6 (proposta 2) com SwA em 80%: rampa 250 %/s, até 80%',250,80,G,'-.')]
 for lab,s,c,col,ls in cases:
     ax[0].plot(t,ramp(t,0,100,s,c),color=col,ls=ls,lw=2.5,label=lab)
     ax[1].plot(t,ramp(t,c,-100,s,c),color=col,ls=ls,lw=2.5,label=lab)

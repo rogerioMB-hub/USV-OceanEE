@@ -11,11 +11,11 @@ Com o failsafe, o barco entra num estado seguro:
 
 ## Os três failsafes do barco
 
-| Failsafe | Quando age | O que faz | Parâmetros | v5 (em uso) | v6 (proposta) |
-|---|---|---|---|---|---|
-| **Rádio** | O receptor perde o sinal do controle FlySky | Hold | `FS_THR_ENABLE`, `FS_THR_VALUE`, `FS_TIMEOUT`, `FS_ACTION` | Sim: CH2 < 950 µs por 1,5 s | Igual |
-| **Telemetria** (GCS) | O Pixhawk perde a conexão com o computador | Hold | `FS_GCS_ENABLE`, `FS_GCS_TIMEOUT` | Sim: 10 s sem conexão | Igual |
-| **Bateria** | A tensão da bateria cai abaixo de um limite | Hold ou RTL | `BATT_LOW_VOLT`, `BATT_CRT_VOLT`, `BATT_FS_*` | Em 8 V, **nunca atua** ([cap. 3](03-bateria-failsafe.md)) | 12,0 V → Hold; 11,2 V → RTL |
+| Failsafe | Quando age | O que faz | Parâmetros | v2 (em uso) | v5 (proposta 1) | v6 (proposta 2) |
+|---|---|---|---|---|---|---|
+| **Rádio** | O receptor perde o sinal do controle FlySky | Hold | `FS_THR_ENABLE`, `FS_THR_VALUE`, `FS_TIMEOUT`, `FS_ACTION` | Sim: CH2 < 950 µs por 1,5 s | Igual | Igual |
+| **Telemetria** (GCS) | O Pixhawk perde a conexão com o computador | Hold | `FS_GCS_ENABLE`, `FS_GCS_TIMEOUT` | Sim: **5 s** sem conexão | Sim: 10 s | Igual à v5 |
+| **Bateria** | A tensão da bateria cai abaixo de um limite | Hold ou RTL | `BATT_LOW_VOLT`, `BATT_CRT_VOLT`, `BATT_FS_*` | Em 8 V, **nunca atua** ([cap. 3](03-bateria-failsafe.md)) | Igual à v2 | 12,0 V → Hold; 11,2 V → RTL |
 
 ## Como o failsafe de rádio funciona
 

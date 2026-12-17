@@ -33,7 +33,7 @@ O [**Guia do USV OceanEE**](docs/guia/README.md) explica, em linguagem simples e
 
 ## Arquivos
 
-- [`parametros/`](parametros/): arquivos `.param` do Mission Planner. A tabela de versões está em [`parametros/VERSOES.md`](parametros/VERSOES.md). Em uso: **`usv_final_gcs.param` (v5)**.
+- [`parametros/`](parametros/): arquivos `.param` do Mission Planner. A tabela de versões está em [`parametros/VERSOES.md`](parametros/VERSOES.md). Em uso: **`usv_joystick_direito.param` (v2)**, testada na água em 17/12. Propostas para teste: v5 (`usv_final_gcs.param`) e v6 (`usv_swa_bateria.param`).
 - [`docs/notas-pixhawk-rc.md`](docs/notas-pixhawk-rc.md): notas técnicas de trabalho (hardware, montagem, decisões e pendências).
 - [`docs/graficos/`](docs/graficos/): gráficos usados no guia e nas notas (arrancada, inversão, corrente, rampa por versão, SwA e bateria).
 - [`docs/links.md`](docs/links.md): links do diagrama de blocos e do relatório.

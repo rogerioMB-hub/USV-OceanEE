@@ -28,9 +28,9 @@ No Mission Planner, em *Dados de Voo → Mensagens*, ou no log do cartão SD, no
 
 - Se aparecer **"Radio Failsafe"**, a causa foi outra: alcance do rádio, antenas do receptor ou alimentação do receptor.
 
-## O que mudou depois
+## O que as propostas mudam
 
-| O que | v2 (ensaio) | v5 (em uso) e v6 | Por quê |
+| O que | v2 (em uso, ensaio) | Propostas v5 e v6 | Por quê |
 |---|---|---|---|
 | Tempo até o failsafe de telemetria | 5 s | **10 s** | Quedas curtas de telemetria não param mais o barco |
 | `RC5_OPTION` | 153 (modos + armar) | **0** (só modos) | A chave não desarma mais o barco |

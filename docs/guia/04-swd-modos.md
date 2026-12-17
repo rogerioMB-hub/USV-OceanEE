@@ -23,11 +23,13 @@ A SwD é a chave que escolhe o **modo** do barco. Usamos dois:
 
 ## Como configurar
 
-**No Pixhawk (já está na v5 e na v6, nada a fazer):**
+**No Pixhawk (já está nas propostas v5 e v6, nada a fazer):**
 
 - `MODE_CH` = 5: o canal 5 escolhe o modo.
 - `MODE1` = 0 (Manual), para o CH5 baixo; `MODE6` = 11 (RTL), para o CH5 alto.
-- `RC5_OPTION` = 0: a chave **só** troca de modo. Na v1 e na v2 estava em 153 (armar/desarmar), e mexer na chave podia **desarmar** o barco.
+- `RC5_OPTION` = 0: a chave **só** troca de modo. Na v1 e na v2 está em 153 (armar/desarmar), e mexer na chave pode **desarmar** o barco.
+
+> ⚠️ **Na v2, a versão em uso,** o CH5 também arma e desarma (`RC5_OPTION` = 153). O movimento de retomar o controle pode desarmar o barco. Enquanto a v2 estiver carregada, teste isso em bancada antes de depender da SwD na água; a correção vem com a v5 ou a v6.
 
 **No rádio FS-i6:**
 

@@ -6,7 +6,7 @@
 
 No ensaio na água de 17/12 (versão **v2**), o barco andou bem, mas **girava menos e mais devagar** que com o controle original dos propulsores APISQUEEN. Dois parâmetros explicavam isso:
 
-| Parâmetro | O que faz (em palavras simples) | v2 (ensaio) | v5 (em uso) |
+| Parâmetro | O que faz (em palavras simples) | v2 (em uso, ensaio) | v5 (proposta 1) |
 |---|---|---|---|
 | `MOT_THR_MAX` | **Teto de potência.** O máximo que o Pixhawk manda para os propulsores, em %. | 80% | **100%** |
 | `MOT_SLEWRATE` | **Rampa.** Quão rápido o comando pode mudar, em % por segundo. Funciona como um "amortecedor" do stick. | 100 %/s | **250 %/s** |
@@ -17,8 +17,8 @@ No ensaio na água de 17/12 (versão **v2**), o barco andou bem, mas **girava me
 
 ![Arrancada e inversão nas versões v2, v5 e v6](../graficos/grafico_4_rampa_versoes.png)
 
-- **Arrancada** (gráfico da esquerda): na v2, o comando levava 0,8 s para chegar aos 80%. Na v5, leva 0,4 s para chegar a 100%.
-- **Inversão** (gráfico da direita): para girar no próprio eixo, um propulsor vai de frente total para ré total. Na v2 isso levava **1,6 s**, e o comando passava quase **1 segundo na faixa vermelha**, perto de zero, onde quase não empurra. Era isso que deixava o giro "preguiçoso". Na v5, a inversão leva 0,8 s.
+- **Arrancada** (gráfico da esquerda): na v2, o comando levava 0,8 s para chegar aos 80%. Na proposta v5, leva 0,4 s para chegar a 100%.
+- **Inversão** (gráfico da direita): para girar no próprio eixo, um propulsor vai de frente total para ré total. Na v2 isso levava **1,6 s**, e o comando passava quase **1 segundo na faixa vermelha**, perto de zero, onde quase não empurra. Era isso que deixava o giro "preguiçoso". Na proposta v5, a inversão leva 0,8 s.
 
 | Rampa (%/s) | Arrancada 0→100% | Inversão +100%→−100% | Comentário |
 |---|---|---|---|

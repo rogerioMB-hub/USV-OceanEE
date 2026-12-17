@@ -11,7 +11,7 @@ Material de apoio para quem vai operar ou estudar o barco. Cada capítulo explic
 | 3 | [Bateria LiFePO4 e failsafe de bateria](03-bateria-failsafe.md) | Por que o alarme de 8 V nunca funcionaria e o que a v6 propõe |
 | 4 | [Chave SwD: troca de modos](04-swd-modos.md) | Para que serve, como configurar e como retomar o controle |
 | 5 | [Chave SwA: limitador de potência](05-swa-limitador.md) | Proposta de 80% para o dia a dia e 100% como reserva |
-| 6 | [Diagramas de blocos e fluxogramas](06-diagramas.md) | Como tudo se liga, na versão em uso (v5) e na proposta (v6) |
+| 6 | [Diagramas de blocos e fluxogramas](06-diagramas.md) | Como tudo se liga, nas propostas v5 e v6 |
 | 7 | [Ocorrência de 17/12: o rádio "parou"](07-ocorrencia-17-12.md) | O que aconteceu quando a telemetria caiu e como evitar |
 
 **Versões dos parâmetros citadas no guia** (detalhes em [parametros/VERSOES.md](../../parametros/VERSOES.md)):
@@ -19,8 +19,8 @@ Material de apoio para quem vai operar ou estudar o barco. Cada capítulo explic
 | Versão | Arquivo | Situação |
 |---|---|---|
 | v1 | `usv.param` | Original, lida da placa |
-| v2 | `usv_joystick_direito.param` | Usada no ensaio na água de 17/12 |
-| **v5** | `usv_final_gcs.param` | **Em uso** (falta teste na água) |
-| v6 | `usv_swa_bateria.param` | Proposta para teste |
+| **v2** | `usv_joystick_direito.param` | **Em uso**: testada na água em 17/12 |
+| v5 | `usv_final_gcs.param` | Proposta 1, pós-ensaio: corrige rampa e potência (falta testar) |
+| v6 | `usv_swa_bateria.param` | Proposta 2: mais potência, controle e segurança (falta testar) |
 
 > ⚠️ **Regra de ouro:** qualquer arquivo de parâmetros novo é testado **primeiro em bancada, com o barco preso**, e só depois na água.

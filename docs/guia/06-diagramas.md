@@ -6,7 +6,7 @@ Os **diagramas de blocos** são desenhados pelo próprio GitHub (Mermaid): para 
 
 **Legenda dos diagramas de blocos:** linha tracejada = enlace sem fio; linha cheia = fio de sinal ou dados; linha grossa = alimentação (potência).
 
-## Diagrama de blocos: versão em uso (v5)
+## Diagrama de blocos: versão em uso (v2) e proposta 1 (v5)
 
 ```mermaid
 flowchart LR
@@ -82,6 +82,8 @@ Os fluxogramas seguem a simbologia da norma **ISO 5807**: começam num terminal 
 ## Quando a telemetria cai (v5 e v6)
 
 ![Fluxograma: quando a telemetria cai](fluxogramas/fluxo_telemetria.png)
+
+> Na **v2 (em uso)**, a espera é de **5 s** em vez de 10 s, e o movimento da SwD também pode **desarmar** o barco (`RC5_OPTION` = 153). Ver [cap. 4](04-swd-modos.md).
 
 ## Quando o rádio cai (todas as versões)
 
