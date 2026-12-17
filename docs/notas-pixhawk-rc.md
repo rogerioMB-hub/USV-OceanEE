@@ -1,5 +1,7 @@
 # Barco Pixhawk — resumo do projeto
 
+> Para uma explicação didática (failsafe, potência, bateria, SwD, SwA, diagramas), veja o [Guia do USV OceanEE](guia/README.md).
+
 ## Hardware
 - Pixhawk 2.4.8 com ArduRover (FRAME_CLASS = 2, barco)
 - Rádio FlySky FS-i6 + receptor FS-iA6B (PPM no RCIN)

@@ -19,9 +19,21 @@ Barco não tripulado (USV) desenvolvido no **IFRS Campus Rio Grande**, em parcer
 - **Navegação:** GPS e bússola nas portas GPS e I2C
 - **Energia:** módulo de potência na porta POWER
 
+## Guia do barco (comece por aqui)
+
+O [**Guia do USV OceanEE**](docs/guia/README.md) explica, em linguagem simples e com gráficos e diagramas:
+
+1. [O que é failsafe](docs/guia/01-failsafe.md)
+2. [Responsividade, potência e consumo](docs/guia/02-responsividade-potencia-consumo.md)
+3. [Bateria LiFePO4 e failsafe de bateria](docs/guia/03-bateria-failsafe.md)
+4. [Chave SwD: troca de modos](docs/guia/04-swd-modos.md)
+5. [Chave SwA: limitador de potência](docs/guia/05-swa-limitador.md)
+6. [Diagramas de blocos e fluxogramas](docs/guia/06-diagramas.md)
+7. [Ocorrência de 17/12: o rádio "parou"](docs/guia/07-ocorrencia-17-12.md)
+
 ## Arquivos
 
 - [`parametros/`](parametros/): arquivos `.param` do Mission Planner. A tabela de versões está em [`parametros/VERSOES.md`](parametros/VERSOES.md). Em uso: **`usv_final_gcs.param` (v5)**.
-- [`docs/notas-pixhawk-rc.md`](docs/notas-pixhawk-rc.md): anotações de hardware, ligações, operação, failsafe e responsividade.
-- Gráficos: [arrancada](docs/graficos/grafico_1_arrancada.png), [inversão](docs/graficos/grafico_2_inversao.png) e [corrente x potência 80–100%](docs/graficos/grafico_3_corrente.png), explicados nas notas.
+- [`docs/notas-pixhawk-rc.md`](docs/notas-pixhawk-rc.md): notas técnicas de trabalho (hardware, montagem, decisões e pendências).
+- [`docs/graficos/`](docs/graficos/): gráficos usados no guia e nas notas (arrancada, inversão, corrente, rampa por versão, SwA e bateria).
 - [`docs/links.md`](docs/links.md): links do diagrama de blocos e do relatório.
