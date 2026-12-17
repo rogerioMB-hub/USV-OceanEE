@@ -23,5 +23,5 @@ Barco não tripulado (USV) desenvolvido no **IFRS Campus Rio Grande**, em parcer
 
 - [`parametros/`](parametros/): arquivos `.param` do Mission Planner. A tabela de versões está em [`parametros/VERSOES.md`](parametros/VERSOES.md). Em uso: **`usv_final_gcs.param` (v5)**.
 - [`docs/notas-pixhawk-rc.md`](docs/notas-pixhawk-rc.md): anotações de hardware, ligações, operação, failsafe e responsividade.
-- [`docs/graficos/`](docs/graficos/): gráficos de arrancada, inversão e corrente.
+- Gráficos: [arrancada](docs/graficos/grafico_1_arrancada.png), [inversão](docs/graficos/grafico_2_inversao.png) e [corrente x potência 80–100%](docs/graficos/grafico_3_corrente.png), explicados nas notas.
 - [`docs/links.md`](docs/links.md): links do diagrama de blocos e do relatório.

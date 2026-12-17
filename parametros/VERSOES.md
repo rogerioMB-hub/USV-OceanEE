@@ -1,17 +1,19 @@
 # Versões dos arquivos de parâmetros
 
+Veja também: [notas do projeto](../docs/notas-pixhawk-rc.md) · [gráficos](../docs/graficos/) · [links (diagrama e relatório)](../docs/links.md)
+
 Todos os arquivos têm no topo um cabeçalho (linhas com `#`) com versão, descrição e o que mudou. O Mission Planner ignora essas linhas ao carregar.
 
 | Versão | Arquivo | Criada em (horário de Brasília) | Descrição | O que mudou (antes → depois) | Situação |
 |---|---|---|---|---|---|
-| v0 | `barco_ardurover.param` | 15/12, tarde | Sugestão inicial parcial (34 parâmetros), feita antes de ler a placa | — | Histórico, não usar |
-| v1 | `usv.param` | 15/12, ~16h40 | Parâmetros lidos da placa, base de todas as versões seguintes | — (acelerador no CH3, `RC3_TRIM` 1000, sem ré) | Histórico |
-| v2 | `usv_joystick_direito.param` | 15/12, ~16h40 | Todo o comando no stick direito, com ré | `RCMAP_THROTTLE` 3→2, `RCMAP_PITCH` 2→3, `RC2_REVERSED` 0→1, `RC2_DZ` 0→30, `RC3_DZ` 30→0, `RC3_TRIM` 1000→1500 | **Usada no ensaio de 17/12 à tarde** |
-| v3 | `usv_responsivo.param` | 17/12, 16h21 | Potência total e sem rampa | `MOT_THR_MAX` 80→100, `MOT_SLEWRATE` 100→0 | Pós-ensaio, histórico |
-| v4 | `usv_final.param` | 17/12, 17h22 | Sem failsafe de telemetria; CH5 só troca modo | `FS_GCS_ENABLE` 1→0, `RC5_OPTION` 153→0 | Pós-ensaio, histórico |
-| **v5** | **`usv_final_gcs.param`** | 17/12, 17h25 (rampa ajustada às 19h12) | Failsafe de telemetria ativo (10 s, Hold) e rampa moderada | `FS_GCS_ENABLE` 0→1, `FS_GCS_TIMEOUT` 5→10, `MOT_SLEWRATE` 0→250 | **Em uso** (modificada após o ensaio; ainda sem teste na água) |
-| v6 | `usv_swa_potencia.param` | 17/12, 19h45 | v5 + chave SwA com limitador de potência 80%/100% | Nenhum parâmetro muda; o limitador é o Dual Rate do CH2 no rádio | Proposta, sem teste |
-| v7 | `usv_bateria_lifepo4.param` | 17/12, 19h55 | v5 + failsafe de bateria para LiFePO4 4S com BMS | `BATT_LOW_VOLT` 8→12,0, `BATT_CRT_VOLT` 0→11,2, `BATT_FS_LOW_ACT` RTL→Hold, `BATT_FS_CRT_ACT` nada→RTL | Proposta, sem teste (candidata a substituir a v5) |
+| v0 | [`barco_ardurover.param`](barco_ardurover.param) | 15/12, tarde | Sugestão inicial parcial (34 parâmetros), feita antes de ler a placa | — | Histórico, não usar |
+| v1 | [`usv.param`](usv.param) | 15/12, ~16h40 | Parâmetros lidos da placa, base de todas as versões seguintes | — (acelerador no CH3, `RC3_TRIM` 1000, sem ré) | Histórico |
+| v2 | [`usv_joystick_direito.param`](usv_joystick_direito.param) | 15/12, ~16h40 | Todo o comando no stick direito, com ré | `RCMAP_THROTTLE` 3→2, `RCMAP_PITCH` 2→3, `RC2_REVERSED` 0→1, `RC2_DZ` 0→30, `RC3_DZ` 30→0, `RC3_TRIM` 1000→1500 | **Usada no ensaio de 17/12 à tarde** |
+| v3 | [`usv_responsivo.param`](usv_responsivo.param) | 17/12, 16h21 | Potência total e sem rampa | `MOT_THR_MAX` 80→100, `MOT_SLEWRATE` 100→0 | Pós-ensaio, histórico |
+| v4 | [`usv_final.param`](usv_final.param) | 17/12, 17h22 | Sem failsafe de telemetria; CH5 só troca modo | `FS_GCS_ENABLE` 1→0, `RC5_OPTION` 153→0 | Pós-ensaio, histórico |
+| **v5** | **[`usv_final_gcs.param`](usv_final_gcs.param)** | 17/12, 17h25 (rampa ajustada às 19h12) | Failsafe de telemetria ativo (10 s, Hold) e rampa moderada | `FS_GCS_ENABLE` 0→1, `FS_GCS_TIMEOUT` 5→10, `MOT_SLEWRATE` 0→250 | **Em uso** (modificada após o ensaio; ainda sem teste na água) |
+| v6 | [`usv_swa_potencia.param`](usv_swa_potencia.param) | 17/12, 19h45 | v5 + chave SwA com limitador de potência 80%/100% | Nenhum parâmetro muda; o limitador é o Dual Rate do CH2 no rádio | Proposta, sem teste |
+| v7 | [`usv_bateria_lifepo4.param`](usv_bateria_lifepo4.param) | 17/12, 19h55 | v5 + failsafe de bateria para LiFePO4 4S com BMS | `BATT_LOW_VOLT` 8→12,0, `BATT_CRT_VOLT` 0→11,2, `BATT_FS_LOW_ACT` RTL→Hold, `BATT_FS_CRT_ACT` nada→RTL | Proposta, sem teste (candidata a substituir a v5) |
 
 ## Resumo por versão: potência, rampa e failsafes
 
@@ -63,5 +65,5 @@ O ArduRover não tem uma função de canal que altere o `MOT_THR_MAX` durante a 
 
 - O limite vale só em **Manual**. Em Auto e RTL, o teto continua sendo o `MOT_THR_MAX` = 100.
 - O failsafe de rádio não muda: o valor gravado no receptor (~900 µs) continua abaixo do `FS_THR_VALUE` = 950. Grave o failsafe com a SwA em 100%.
-- Pelo modelo de hélice (corrente ∝ comando³), a 80% de comando a corrente fica em cerca de **51%** da corrente a 100%. Ver `docs/graficos/grafico_3_corrente.png`.
+- Pelo modelo de hélice (corrente ∝ comando³), a 80% de comando a corrente fica em cerca de **51%** da corrente a 100%. Ver o [gráfico de corrente](../docs/graficos/grafico_3_corrente.png) e a [análise nas notas](../docs/notas-pixhawk-rc.md#atenção-corrente-com-mot_thr_max--100).
 - Antes da água, teste em bancada com o barco preso: confira na tela *Dados de Voo* que o CH2 vai só até ~1100/1900 com a SwA em 80%.

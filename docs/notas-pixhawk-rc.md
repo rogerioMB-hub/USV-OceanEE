@@ -5,7 +5,7 @@
 - Rádio FlySky FS-i6 + receptor FS-iA6B (PPM no RCIN)
 - Dois propulsores APISQUEEN com ESC embutido: esquerdo no MAIN OUT 1, direito no MAIN OUT 3 (branco = sinal, preto = GND)
 - Telemetria na TELEM 1 (57600), GPS + bússola nas portas GPS e I2C, módulo de potência na POWER
-- Diagrama de blocos e fluxograma: https://claude.ai/artifact/1j6e5L7sqyJUry8ri9BBKG
+- Diagrama de blocos e fluxograma: [Whiteboard](https://claude.ai/artifact/1j6e5L7sqyJUry8ri9BBKG)
 
 ## Arquivos de parâmetros
 Tabela completa (v0 a v7, horários, rampa e failsafes): [parametros/VERSOES.md](../parametros/VERSOES.md).
@@ -44,7 +44,13 @@ Eletrônica numa placa à esquerda (Pixhawk, FS-iA6B, telemetria), bateria LiFeP
 - Montagem: reposicionar antenas do receptor, checar bússola interna, prender melhor a bateria
 - Decidir sobre o limitador na SwA (v6)
 
-## Responsividade: mudança de 2026-12-17 (gráficos grafico_1_arrancada.png e grafico_2_inversao.png)
+## Responsividade: mudança de 2026-12-17
+Relatório completo: [Ajuste de responsividade dos propulsores](https://claude.ai/artifact/Huz1Wjd7wbS9YqqQMS9MKo). Outros links em [links.md](links.md).
+
+| Arrancada (stick todo à frente em t = 0) | Inversão de um propulsor (giro no eixo) |
+|---|---|
+| ![Arrancada antes e depois](graficos/grafico_1_arrancada.png) | ![Inversão antes e depois](graficos/grafico_2_inversao.png) |
+
 Motivo: no 1º teste na água o barco respondeu pior que com o módulo APISQUEEN original, sobretudo no giro sobre o próprio eixo.
 
 Variáveis:
@@ -58,7 +64,10 @@ Ressalvas:
 - Os gráficos mostram o comando do Pixhawk; o motor real tem inércia e a rampa interna do ESC do propulsor.
 - Sem rampa, inversões bruscas geram picos de corrente na bateria e mais esforço mecânico. Se aparecerem quedas de tensão ou trancos, usar MOT_SLEWRATE entre 200 e 300 %/s (inversão completa em 0,7–1,0 s).
 
-## ATENÇÃO: corrente com MOT_THR_MAX = 100% (grafico_3_corrente.png)
+## ATENÇÃO: corrente com MOT_THR_MAX = 100%
+
+![Corrente relativa x comando: a faixa de 80% a 100% quase dobra a corrente](graficos/grafico_3_corrente.png)
+
 - Em hélices, a potência (e a corrente, a tensão constante) cresce aproximadamente com o cubo do comando/rotação.
 - 80% de comando puxa ~51% da corrente de 100% → **os últimos 20% de comando quase dobram a corrente (~1,95×)**.
 - Consequências com o stick no máximo: autonomia bem menor, mais aquecimento de ESC, cabos e bateria, mais queda de tensão.
@@ -67,5 +76,5 @@ Ressalvas:
 - Modelo idealizado: confirmar no log do cartão SD (BAT.Curr e BAT.Volt) durante arrancadas e giros.
 
 ## Decisão final de rampa (2026-12-17)
-- MOT_SLEWRATE = 250 %/s no usv_final_gcs.param: arrancada 0→100% em 0,4 s; inversão +100%→−100% em 0,8 s.
+- MOT_SLEWRATE = 250 %/s no [usv_final_gcs.param](../parametros/usv_final_gcs.param) (v5): arrancada 0→100% em 0,4 s; inversão +100%→−100% em 0,8 s.
 - Ajuste após teste: giro lento → 300–400; trancos, cavitação ou queda de tensão (BAT.Volt) → 200.
