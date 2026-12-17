@@ -1,0 +1,36 @@
+# USV OceanEE - IFRS Campus Rio Grande - ArduRover (Pixhawk 2.4.8)
+# Arquivo: barco_ardurover.param
+# Versao: v0 (2026-12-15)
+# Descricao: sugestao inicial parcial (34 parametros), escrita antes de ler a placa. NAO USAR: so historico.
+# Acelerador no stick esquerdo (CH3), FS_THR_VALUE 910.
+# Carregar: Mission Planner > Lista Completa de Parametros > Carregar do arquivo > Gravar > reiniciar.
+# Testar em bancada, com o barco preso, antes de ir para a agua.
+FRAME_CLASS,2
+SERVO1_FUNCTION,73
+SERVO3_FUNCTION,74
+SERVO1_MIN,1100
+SERVO1_TRIM,1500
+SERVO1_MAX,1900
+SERVO3_MIN,1100
+SERVO3_TRIM,1500
+SERVO3_MAX,1900
+MOT_PWM_TYPE,0
+MOT_SAFE_DISARM,0
+RCMAP_ROLL,1
+RCMAP_THROTTLE,3
+MODE_CH,5
+MODE1,0
+MODE2,4
+MODE3,5
+MODE4,10
+MODE5,11
+MODE6,0
+ARMING_RUDDER,2
+FS_THR_ENABLE,1
+FS_THR_VALUE,910
+FS_ACTION,2
+FS_GCS_ENABLE,1
+SERIAL1_PROTOCOL,2
+SERIAL1_BAUD,57
+BATT_MONITOR,4
+WP_RADIUS,3

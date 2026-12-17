@@ -18,3 +18,10 @@ Barco não tripulado (USV) desenvolvido no **IFRS Campus Rio Grande**, em parcer
 - **Telemetria:** TELEM 1 (57600 baud)
 - **Navegação:** GPS e bússola nas portas GPS e I2C
 - **Energia:** módulo de potência na porta POWER
+
+## Arquivos
+
+- [`parametros/`](parametros/): arquivos `.param` do Mission Planner. A tabela de versões está em [`parametros/VERSOES.md`](parametros/VERSOES.md). Em uso: **`usv_final_gcs.param` (v5)**.
+- [`docs/notas-pixhawk-rc.md`](docs/notas-pixhawk-rc.md): anotações de hardware, ligações, operação, failsafe e responsividade.
+- [`docs/graficos/`](docs/graficos/): gráficos de arrancada, inversão e corrente.
+- [`docs/links.md`](docs/links.md): links do diagrama de blocos e do relatório.
