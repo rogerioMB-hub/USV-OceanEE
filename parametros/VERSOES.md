@@ -2,34 +2,27 @@
 
 Veja também: [notas do projeto](../docs/notas-pixhawk-rc.md) · [gráficos](../docs/graficos/) · [links (diagrama e relatório)](../docs/links.md)
 
-Todos os arquivos têm no topo um cabeçalho (linhas com `#`) com versão, descrição e o que mudou. O Mission Planner ignora essas linhas ao carregar.
+Ficam no repositório só as quatro versões importantes. As intermediárias (v0, v3, v4 e uma v7 de bateria, já incorporada à v6) foram removidas e continuam no histórico do git. Todos os arquivos têm no topo um cabeçalho (linhas com `#`) com versão, descrição e o que mudou; o Mission Planner ignora essas linhas.
 
-| Versão | Arquivo | Criada em (horário de Brasília) | Descrição | O que mudou (antes → depois) | Situação |
+| Versão | Arquivo | Data (Brasília) | Papel | O que mudou (antes → depois) | Situação |
 |---|---|---|---|---|---|
-| v0 | [`barco_ardurover.param`](barco_ardurover.param) | 15/12, tarde | Sugestão inicial parcial (34 parâmetros), feita antes de ler a placa | — | Histórico, não usar |
-| v1 | [`usv.param`](usv.param) | 15/12, ~16h40 | Parâmetros lidos da placa, base de todas as versões seguintes | — (acelerador no CH3, `RC3_TRIM` 1000, sem ré) | Histórico |
-| v2 | [`usv_joystick_direito.param`](usv_joystick_direito.param) | 15/12, ~16h40 | Todo o comando no stick direito, com ré | `RCMAP_THROTTLE` 3→2, `RCMAP_PITCH` 2→3, `RC2_REVERSED` 0→1, `RC2_DZ` 0→30, `RC3_DZ` 30→0, `RC3_TRIM` 1000→1500 | **Usada no ensaio de 17/12 à tarde** |
-| v3 | [`usv_responsivo.param`](usv_responsivo.param) | 17/12, 16h21 | Potência total e sem rampa | `MOT_THR_MAX` 80→100, `MOT_SLEWRATE` 100→0 | Pós-ensaio, histórico |
-| v4 | [`usv_final.param`](usv_final.param) | 17/12, 17h22 | Sem failsafe de telemetria; CH5 só troca modo | `FS_GCS_ENABLE` 1→0, `RC5_OPTION` 153→0 | Pós-ensaio, histórico |
-| **v5** | **[`usv_final_gcs.param`](usv_final_gcs.param)** | 17/12, 17h25 (rampa ajustada às 19h12) | Failsafe de telemetria ativo (10 s, Hold) e rampa moderada | `FS_GCS_ENABLE` 0→1, `FS_GCS_TIMEOUT` 5→10, `MOT_SLEWRATE` 0→250 | **Em uso** (modificada após o ensaio; ainda sem teste na água) |
-| v6 | [`usv_swa_potencia.param`](usv_swa_potencia.param) | 17/12, 19h45 | v5 + chave SwA com limitador de potência 80%/100% | Nenhum parâmetro muda; o limitador é o Dual Rate do CH2 no rádio | Proposta, sem teste |
-| v7 | [`usv_bateria_lifepo4.param`](usv_bateria_lifepo4.param) | 17/12, 19h55 | v5 + failsafe de bateria para LiFePO4 4S com BMS | `BATT_LOW_VOLT` 8→12,0, `BATT_CRT_VOLT` 0→11,2, `BATT_FS_LOW_ACT` RTL→Hold, `BATT_FS_CRT_ACT` nada→RTL | Proposta, sem teste (candidata a substituir a v5) |
+| v1 | [`usv.param`](usv.param) | 15/12 | **Original**, lida da placa; base de todas | — (acelerador no CH3, `RC3_TRIM` 1000, sem ré) | Referência |
+| v2 | [`usv_joystick_direito.param`](usv_joystick_direito.param) | 15/12 | **Usada no ensaio na água de 17/12 à tarde** | De v1: `RCMAP_THROTTLE` 3→2, `RCMAP_PITCH` 2→3, `RC2_REVERSED` 0→1, `RC2_DZ` 0→30, `RC3_DZ` 30→0, `RC3_TRIM` 1000→1500 | Testada na água |
+| **v5** | **[`usv_final_gcs.param`](usv_final_gcs.param)** | 17/12, após o ensaio (rampa final às 19h12) | **Em uso**: a enviada por WhatsApp | De v2: `MOT_THR_MAX` 80→100, `MOT_SLEWRATE` 100→250, `FS_GCS_TIMEOUT` 5→10, `RC5_OPTION` 153→0 | Falta teste em bancada e na água |
+| v6 | [`usv_swa_bateria.param`](usv_swa_bateria.param) | 17/12, 20h | **Proposta**: v5 + limitador 80%/100% na SwA + failsafe de bateria LiFePO4 4S | De v5: `BATT_LOW_VOLT` 8→12,0, `BATT_CRT_VOLT` 0→11,2, `BATT_FS_LOW_ACT` RTL→Hold, `BATT_FS_CRT_ACT` nada→RTL; SwA configurada no rádio | Proposta para teste |
 
-## Resumo por versão: potência, rampa e failsafes
+## Resumo: potência, rampa e failsafes
 
-| Versão | `MOT_THR_MAX` | `MOT_SLEWRATE` | Arrancada 0→máx / inversão | Failsafe de rádio | Failsafe de telemetria | Failsafe de bateria | CH5 |
+| Versão | `MOT_THR_MAX` | `MOT_SLEWRATE` | Arrancada 0→máx / inversão | Failsafe de rádio | Failsafe de telemetria | Failsafe de bateria | CH5 (SwD) |
 |---|---|---|---|---|---|---|---|
-| v1 | 80% | 100 %/s | 0,8 s / 1,6 s | Sim: CH3 < 950 µs por 1,5 s → Hold | Sim: 5 s → Hold | Sim: < 8 V por 10 s → RTL | Modos + armar (153) |
-| v2 (ensaio) | 80% | 100 %/s | 0,8 s / 1,6 s | Sim: CH2 < 950 µs por 1,5 s → Hold | Sim: 5 s → Hold | Sim: < 8 V → RTL | Modos + armar (153) |
-| v3 | 100% | 0 (sem rampa) | imediato | Sim (CH2) → Hold | Sim: 5 s → Hold | Sim → RTL | Modos + armar (153) |
-| v4 | 100% | 0 (sem rampa) | imediato | Sim (CH2) → Hold | **Não** | Sim → RTL | Só modos |
-| **v5** | 100% | **250 %/s** | 0,4 s / 0,8 s | Sim (CH2) → Hold | Sim: **10 s** → Hold | Sim → RTL | Só modos |
-| v6 | 100% (80% com a SwA) | 250 %/s | 0,4 s / 0,8 s (até 80%: 0,32 s / 0,64 s) | Sim (CH2) → Hold | Sim: 10 s → Hold | Sim → RTL | Só modos |
-| v7 | 100% | 250 %/s | 0,4 s / 0,8 s | Sim (CH2) → Hold | Sim: 10 s → Hold | **< 12,0 V → Hold; < 11,2 V → RTL** | Só modos |
+| v1 | 80% | 100 %/s | 0,8 s / 1,6 s | CH3 < 950 µs por 1,5 s → Hold | 5 s → Hold | < 8 V → RTL (não atua, ver alerta) | Modos + armar (153) |
+| v2 (ensaio) | 80% | 100 %/s | 0,8 s / 1,6 s | CH2 < 950 µs por 1,5 s → Hold | 5 s → Hold | < 8 V → RTL (não atua) | Modos + armar (153) |
+| **v5** (em uso) | 100% | 250 %/s | 0,4 s / 0,8 s | CH2 → Hold | **10 s** → Hold | < 8 V → RTL (não atua) | Só modos |
+| v6 (proposta) | 100% (80% com a SwA) | 250 %/s | 0,4 s / 0,8 s | CH2 → Hold | 10 s → Hold | **< 12,0 V → Hold; < 11,2 V → RTL** | Só modos |
 
-> ⚠️ **Failsafe de bateria (v1 a v6):** `BATT_LOW_VOLT` = 8 V com ação RTL. A bateria é **LiFePO4 4S com BMS** (13,2 V medidos após o ensaio de 17/12), e o BMS corta por volta de 10 V. Como o Pixhawk é alimentado pela mesma bateria, ele desliga junto antes de chegar aos 8 V: **nessas versões o failsafe de bateria nunca atua**. A v7 corrige isso.
+> ⚠️ **Failsafe de bateria (v1, v2 e v5):** `BATT_LOW_VOLT` = 8 V com ação RTL. A bateria é **LiFePO4 4S com BMS** (13,2 V medidos após o ensaio de 17/12), e o BMS corta por volta de 10 V. Como o Pixhawk é alimentado pela mesma bateria, ele desliga junto antes de chegar aos 8 V: **nessas versões o failsafe de bateria nunca atua**. A v6 corrige isso.
 
-## Como configurar a SwD (troca de modos, v4, v5 e v6)
+## Como configurar a SwD (troca de modos, v5 e v6)
 
 No Pixhawk nada muda: `MODE_CH` = 5, `RC5_OPTION` = 0, `MODE1` = Manual (CH5 ~1000) e `MODE6` = RTL (CH5 ~2000).
 
@@ -42,11 +35,11 @@ No FS-i6:
 
 **Para retomar o controle após um Hold por queda de telemetria:** baixe e suba a SwD num movimento rápido (~1 s). O barco volta para Manual. Se demorar na posição de baixo, ele começa o RTL.
 
-> ⚠️ Na v1, v2 e v3 o `RC5_OPTION` = 153 faz a mesma chave também armar e desarmar. Nessas versões, mexer na SwD pode desarmar o barco.
+> ⚠️ Na v1 e na v2 o `RC5_OPTION` = 153 faz a mesma chave também armar e desarmar. Nessas versões, mexer na SwD pode desarmar o barco.
 
 ## Como configurar a SwA (limitador 80%/100%, v6)
 
-O ArduRover não tem uma função de canal que altere o `MOT_THR_MAX` durante a operação. Por isso o limitador fica no rádio, e os valores da v6 são os mesmos da v5.
+O ArduRover não tem uma função de canal que altere o `MOT_THR_MAX` durante a operação. Por isso o limitador fica no rádio; no arquivo, a v6 só muda a bateria em relação à v5.
 
 **No FS-i6**
 

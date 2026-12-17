@@ -8,11 +8,11 @@
 - Diagrama de blocos e fluxograma: [Whiteboard](https://claude.ai/artifact/1j6e5L7sqyJUry8ri9BBKG)
 
 ## Arquivos de parâmetros
-Tabela completa (v0 a v7, horários, rampa e failsafes): [parametros/VERSOES.md](../parametros/VERSOES.md).
-- **v5 usv_final_gcs.param: ARQUIVO EM USO** (MOT_THR_MAX = 100, MOT_SLEWRATE = 250)
-- v2 usv_joystick_direito.param: a que estava carregada no ensaio de 17/12 à tarde
-- v6 usv_swa_potencia.param: proposta de limitador 80%/100% na SwA (Dual Rate no rádio)
-- v7 usv_bateria_lifepo4.param: proposta de failsafe de bateria para LiFePO4 4S (12,0 V → Hold, 11,2 V → RTL)
+Tabela completa (horários, rampa e failsafes): [parametros/VERSOES.md](../parametros/VERSOES.md).
+- v1 [usv.param](../parametros/usv.param): original, lida da placa
+- v2 [usv_joystick_direito.param](../parametros/usv_joystick_direito.param): usada no ensaio de 17/12 à tarde
+- **v5 [usv_final_gcs.param](../parametros/usv_final_gcs.param): EM USO** (enviada por WhatsApp; MOT_THR_MAX = 100, MOT_SLEWRATE = 250); falta testar
+- v6 [usv_swa_bateria.param](../parametros/usv_swa_bateria.param): proposta para teste, com limitador 80%/100% na SwA e failsafe de bateria LiFePO4 (12,0 V → Hold, 11,2 V → RTL)
 
 ## Montagem da caixa (foto de 17/12, 16h10, dia do ensaio)
 
@@ -40,9 +40,9 @@ Eletrônica numa placa à esquerda (Pixhawk, FS-iA6B, telemetria), bateria LiFeP
 - Calibrar o rádio no Mission Planner
 - Testar em bancada (segurando o barco) e depois na água
 - Se as arrancadas ficarem bruscas: MOT_SLEWRATE ≈ 200
-- Bateria: conferir tensão do Mission Planner x multímetro (BATT_VOLT_MULT) e a capacidade real (arquivo tem BATT_CAPACITY = 3300 mAh); decidir adoção da v7
+- Bateria: conferir tensão do Mission Planner x multímetro (BATT_VOLT_MULT) e a capacidade real (arquivo tem BATT_CAPACITY = 3300 mAh)
 - Montagem: reposicionar antenas do receptor, checar bússola interna, prender melhor a bateria
-- Decidir sobre o limitador na SwA (v6)
+- Testar a v6 (SwA + bateria) e decidir se substitui a v5
 
 ## Responsividade: mudança de 2026-12-17
 Relatório completo: [Ajuste de responsividade dos propulsores](https://claude.ai/artifact/Huz1Wjd7wbS9YqqQMS9MKo). Outros links em [links.md](links.md).

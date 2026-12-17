@@ -1,6 +1,6 @@
 # USV OceanEE - IFRS Campus Rio Grande - ArduRover (Pixhawk 2.4.8)
 # Arquivo: usv.param
-# Versao: v1 (2026-12-15)
+# Versao: v1 (2026-12-15) - ORIGINAL
 # Descricao: parametros lidos da placa (base enviada pelo Rogerio). Base de todas as versoes seguintes.
 # Acelerador no CH3 com RC3_TRIM 1000 (sem re), MOT_THR_MAX 80, MOT_SLEWRATE 100, RC5_OPTION 153.
 # Carregar: Mission Planner > Lista Completa de Parametros > Carregar do arquivo > Gravar > reiniciar.
