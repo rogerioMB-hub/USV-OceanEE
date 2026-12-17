@@ -2,6 +2,8 @@
 
 Material de apoio para quem vai operar ou estudar o barco. Cada capítulo explica um assunto em linguagem simples, com gráficos e diagramas. Não é preciso ser engenheiro eletricista para acompanhar.
 
+📄 **Versão em PDF para compartilhar:** [Guia_USV_OceanEE.pdf](Guia_USV_OceanEE.pdf) (gerada em 17/12/2026; refazer quando o guia mudar).
+
 | # | Capítulo | Em uma frase |
 |---|---|---|
 | 1 | [O que é failsafe](01-failsafe.md) | O que o barco faz sozinho quando perde o comando |
