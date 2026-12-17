@@ -2,17 +2,45 @@
 
 Todos os arquivos têm no topo um cabeçalho (linhas com `#`) com versão, descrição e o que mudou. O Mission Planner ignora essas linhas ao carregar.
 
-| Versão | Arquivo | Data | Descrição | O que mudou (antes → depois) | Situação |
+| Versão | Arquivo | Criada em (horário de Brasília) | Descrição | O que mudou (antes → depois) | Situação |
 |---|---|---|---|---|---|
-| v0 | `barco_ardurover.param` | 15/12/2026 | Sugestão inicial parcial (34 parâmetros), feita antes de ler a placa | — | Histórico, não usar |
-| v1 | `usv.param` | 15/12/2026 | Parâmetros lidos da placa, base de todas as versões seguintes | — (acelerador no CH3, `RC3_TRIM` 1000, sem ré) | Histórico |
-| v2 | `usv_joystick_direito.param` | 15/12/2026 | Todo o comando no stick direito, com ré | `RCMAP_THROTTLE` 3→2, `RCMAP_PITCH` 2→3, `RC2_REVERSED` 0→1, `RC2_DZ` 0→30, `RC3_DZ` 30→0, `RC3_TRIM` 1000→1500 | Histórico |
-| v3 | `usv_responsivo.param` | 17/12/2026 | Potência total e sem rampa | `MOT_THR_MAX` 80→100, `MOT_SLEWRATE` 100→0 | Histórico |
-| v4 | `usv_final.param` | 17/12/2026 | Sem failsafe de telemetria; CH5 só troca modo | `FS_GCS_ENABLE` 1→0, `RC5_OPTION` 153→0 | Histórico |
-| **v5** | **`usv_final_gcs.param`** | 17/12/2026 | Failsafe de telemetria ativo (10 s, Hold) e rampa moderada | `FS_GCS_ENABLE` 0→1, `FS_GCS_TIMEOUT` 5→10, `MOT_SLEWRATE` 0→250 | **Em uso** |
-| v6 | `usv_swa_potencia.param` | 17/12/2026 | v5 + limitador de potência 80%/100% na chave SwA | Nenhum parâmetro muda; o limitador é o Dual Rate do CH2 no rádio | Proposta, sem teste |
+| v0 | `barco_ardurover.param` | 15/12, tarde | Sugestão inicial parcial (34 parâmetros), feita antes de ler a placa | — | Histórico, não usar |
+| v1 | `usv.param` | 15/12, ~16h40 | Parâmetros lidos da placa, base de todas as versões seguintes | — (acelerador no CH3, `RC3_TRIM` 1000, sem ré) | Histórico |
+| v2 | `usv_joystick_direito.param` | 15/12, ~16h40 | Todo o comando no stick direito, com ré | `RCMAP_THROTTLE` 3→2, `RCMAP_PITCH` 2→3, `RC2_REVERSED` 0→1, `RC2_DZ` 0→30, `RC3_DZ` 30→0, `RC3_TRIM` 1000→1500 | **Usada no ensaio de 17/12 à tarde** |
+| v3 | `usv_responsivo.param` | 17/12, 16h21 | Potência total e sem rampa | `MOT_THR_MAX` 80→100, `MOT_SLEWRATE` 100→0 | Pós-ensaio, histórico |
+| v4 | `usv_final.param` | 17/12, 17h22 | Sem failsafe de telemetria; CH5 só troca modo | `FS_GCS_ENABLE` 1→0, `RC5_OPTION` 153→0 | Pós-ensaio, histórico |
+| **v5** | **`usv_final_gcs.param`** | 17/12, 17h25 (rampa ajustada às 19h12) | Failsafe de telemetria ativo (10 s, Hold) e rampa moderada | `FS_GCS_ENABLE` 0→1, `FS_GCS_TIMEOUT` 5→10, `MOT_SLEWRATE` 0→250 | **Em uso** (modificada após o ensaio; ainda sem teste na água) |
+| v6 | `usv_swa_potencia.param` | 17/12, 19h45 | v5 + chave SwA com limitador de potência 80%/100% | Nenhum parâmetro muda; o limitador é o Dual Rate do CH2 no rádio | Proposta, sem teste |
 
-## v6: limitador 80%/100% na SwA
+## Resumo por versão: potência, rampa e failsafes
+
+| Versão | `MOT_THR_MAX` | `MOT_SLEWRATE` | Arrancada 0→máx / inversão | Failsafe de rádio | Failsafe de telemetria | Failsafe de bateria | CH5 |
+|---|---|---|---|---|---|---|---|
+| v1 | 80% | 100 %/s | 0,8 s / 1,6 s | Sim: CH3 < 950 µs por 1,5 s → Hold | Sim: 5 s → Hold | Sim: < 8 V por 10 s → RTL | Modos + armar (153) |
+| v2 (ensaio) | 80% | 100 %/s | 0,8 s / 1,6 s | Sim: CH2 < 950 µs por 1,5 s → Hold | Sim: 5 s → Hold | Sim: < 8 V → RTL | Modos + armar (153) |
+| v3 | 100% | 0 (sem rampa) | imediato | Sim (CH2) → Hold | Sim: 5 s → Hold | Sim → RTL | Modos + armar (153) |
+| v4 | 100% | 0 (sem rampa) | imediato | Sim (CH2) → Hold | **Não** | Sim → RTL | Só modos |
+| **v5** | 100% | **250 %/s** | 0,4 s / 0,8 s | Sim (CH2) → Hold | Sim: **10 s** → Hold | Sim → RTL | Só modos |
+| v6 | 100% (80% com a SwA) | 250 %/s | 0,4 s / 0,8 s (até 80%: 0,32 s / 0,64 s) | Sim (CH2) → Hold | Sim: 10 s → Hold | Sim → RTL | Só modos |
+
+> ⚠️ **Failsafe de bateria:** em todas as versões, `BATT_FS_LOW_ACT` = 1 (RTL) com `BATT_LOW_VOLT` = 8 V. Os outros failsafes param o barco (Hold), mas o de bateria manda voltar para casa. Conferir se 8 V faz sentido para a bateria usada (número de células) e se RTL é o desejado.
+
+## Como configurar a SwD (troca de modos, v4, v5 e v6)
+
+No Pixhawk nada muda: `MODE_CH` = 5, `RC5_OPTION` = 0, `MODE1` = Manual (CH5 ~1000) e `MODE6` = RTL (CH5 ~2000).
+
+No FS-i6:
+
+1. Segure **OK** para abrir o menu e entre em *Functions setup → Aux. channels*.
+2. Em **Channel 5**, use UP/DOWN até aparecer **SwD**.
+3. Segure **CANCEL** para salvar.
+4. No Mission Planner, *Ajuste Inicial → Calibração de Rádio*: SwD **para cima** deve dar Radio 5 ~1000 (**Manual**) e **para baixo** ~2000 (**RTL**). Se ficar ao contrário, inverta em *Functions setup → Reverse → Ch5*.
+
+**Para retomar o controle após um Hold por queda de telemetria:** baixe e suba a SwD num movimento rápido (~1 s). O barco volta para Manual. Se demorar na posição de baixo, ele começa o RTL.
+
+> ⚠️ Na v1, v2 e v3 o `RC5_OPTION` = 153 faz a mesma chave também armar e desarmar. Nessas versões, mexer na SwD pode desarmar o barco.
+
+## Como configurar a SwA (limitador 80%/100%, v6)
 
 O ArduRover não tem uma função de canal que altere o `MOT_THR_MAX` durante a operação. Por isso o limitador fica no rádio, e os valores da v6 são os mesmos da v5.
 

@@ -6,6 +6,8 @@
 # Radio: Functions setup > Dual rate/exp > CH2: SwA em uma posicao = rate 80%, outra = rate 100%.
 # Recalibrar o radio no Mission Planner com o D/R em 100%. O limite vale so em Manual; em Auto/RTL o teto e MOT_THR_MAX = 100.
 # Pendente: teste em bancada e na agua.
+# Failsafes: radio (CH2 < 950 us por 1,5 s -> Hold), telemetria (10 s -> Hold), bateria (< 8 V -> RTL). Rampa MOT_SLEWRATE 250 %/s.
+# Radio: SwD no CH5 (Functions setup > Aux. channels > Channel 5 = SwD). Cima = Manual, baixo = RTL.
 # Carregar: Mission Planner > Lista Completa de Parametros > Carregar do arquivo > Gravar > reiniciar.
 # Testar em bancada, com o barco preso, antes de ir para a agua.
 ACRO_TURN_RATE,180
