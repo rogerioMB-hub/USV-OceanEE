@@ -11,6 +11,7 @@ Todos os arquivos têm no topo um cabeçalho (linhas com `#`) com versão, descr
 | v4 | `usv_final.param` | 17/12, 17h22 | Sem failsafe de telemetria; CH5 só troca modo | `FS_GCS_ENABLE` 1→0, `RC5_OPTION` 153→0 | Pós-ensaio, histórico |
 | **v5** | **`usv_final_gcs.param`** | 17/12, 17h25 (rampa ajustada às 19h12) | Failsafe de telemetria ativo (10 s, Hold) e rampa moderada | `FS_GCS_ENABLE` 0→1, `FS_GCS_TIMEOUT` 5→10, `MOT_SLEWRATE` 0→250 | **Em uso** (modificada após o ensaio; ainda sem teste na água) |
 | v6 | `usv_swa_potencia.param` | 17/12, 19h45 | v5 + chave SwA com limitador de potência 80%/100% | Nenhum parâmetro muda; o limitador é o Dual Rate do CH2 no rádio | Proposta, sem teste |
+| v7 | `usv_bateria_lifepo4.param` | 17/12, 19h55 | v5 + failsafe de bateria para LiFePO4 4S com BMS | `BATT_LOW_VOLT` 8→12,0, `BATT_CRT_VOLT` 0→11,2, `BATT_FS_LOW_ACT` RTL→Hold, `BATT_FS_CRT_ACT` nada→RTL | Proposta, sem teste (candidata a substituir a v5) |
 
 ## Resumo por versão: potência, rampa e failsafes
 
@@ -22,8 +23,9 @@ Todos os arquivos têm no topo um cabeçalho (linhas com `#`) com versão, descr
 | v4 | 100% | 0 (sem rampa) | imediato | Sim (CH2) → Hold | **Não** | Sim → RTL | Só modos |
 | **v5** | 100% | **250 %/s** | 0,4 s / 0,8 s | Sim (CH2) → Hold | Sim: **10 s** → Hold | Sim → RTL | Só modos |
 | v6 | 100% (80% com a SwA) | 250 %/s | 0,4 s / 0,8 s (até 80%: 0,32 s / 0,64 s) | Sim (CH2) → Hold | Sim: 10 s → Hold | Sim → RTL | Só modos |
+| v7 | 100% | 250 %/s | 0,4 s / 0,8 s | Sim (CH2) → Hold | Sim: 10 s → Hold | **< 12,0 V → Hold; < 11,2 V → RTL** | Só modos |
 
-> ⚠️ **Failsafe de bateria:** em todas as versões, `BATT_FS_LOW_ACT` = 1 (RTL) com `BATT_LOW_VOLT` = 8 V. Os outros failsafes param o barco (Hold), mas o de bateria manda voltar para casa. Conferir se 8 V faz sentido para a bateria usada (número de células) e se RTL é o desejado.
+> ⚠️ **Failsafe de bateria (v1 a v6):** `BATT_LOW_VOLT` = 8 V com ação RTL. A bateria é **LiFePO4 4S com BMS** (13,2 V medidos após o ensaio de 17/12), e o BMS corta por volta de 10 V. Como o Pixhawk é alimentado pela mesma bateria, ele desliga junto antes de chegar aos 8 V: **nessas versões o failsafe de bateria nunca atua**. A v7 corrige isso.
 
 ## Como configurar a SwD (troca de modos, v4, v5 e v6)
 
