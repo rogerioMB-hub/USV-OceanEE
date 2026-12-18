@@ -35,6 +35,6 @@ A [**documentação da equipe**](docs/README.md) descreve o sistema, o ensaio de
 - [`docs/img/`](docs/img/): figuras e gráficos da documentação.
 - [`docs/fontes/`](docs/fontes/): scripts que geram diagramas, fluxograma, gráficos e o PDF (`python3 docs/fontes/gerar_pdf.py`).
 
-> O guia anterior (capítulos 01 a 07, de 17/12) foi substituído por esta documentação. Ele continua guardado na tag [`guia-antigo-2026-12-17`](../../tree/guia-antigo-2026-12-17).
+> O guia anterior (capítulos 01 a 07, de 17/12) foi substituído por esta documentação. Ele continua guardado no branch [`guia-antigo-2026-12-17`](../../tree/guia-antigo-2026-12-17).
 >
 > Algumas fotos de componentes no diagrama de blocos e no rádio vêm de anúncios do AliExpress, para uso interno da equipe. Trocar por fotos próprias antes de publicar.
