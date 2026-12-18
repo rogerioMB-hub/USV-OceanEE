@@ -93,6 +93,16 @@ As demandas D1 a D6 do [capítulo 4](04-analise-de-resultados.md) levaram a duas
 
 Os números dos itens se referem à Figura 4 (capítulo 1).
 
+A Figura 8 compara a montagem usada no ensaio com a montagem proposta nesta seção.
+
+<p class="leg-tit">Figura 8 – Montagem no ensaio de 17/12/2026 e montagem proposta das antenas</p>
+
+<p class="fig"><img src="img/montagem_antes_depois.png" alt="Comparação entre a montagem do ensaio e a montagem proposta"></p>
+
+<p class="leg-fonte">Fonte: (a) acervo do projeto (2026), quadro de vídeo; (b) ilustração gerada por IA (Gemini) a pedido dos autores (2026).</p>
+
+<p class="leg-nota">Nota: a ilustração (b) é apenas esquemática. Ela mostra a ideia (antenas do receptor fora da maleta e a 90° entre si, telemetria afastada, GPS e bússola no mastro), mas não representa todos os detalhes do barco real. A pá de leme desenhada na popa não existe: o USV vira pela diferença de rotação entre os dois propulsores.</p>
+
 **Receptor FS-iA6B (2,4 GHz, comando), itens 2 e 9**
 
 - Levar as **pontas das duas antenas** (os ~3 cm finais, a parte sem blindagem) para fora da caixa ou para a tampa, o mais **alto** possível acima da água.
