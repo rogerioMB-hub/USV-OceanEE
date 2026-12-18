@@ -1,10 +1,10 @@
-# USV OceanEE
+# USV
 
 Barco não tripulado (USV) da **FURG (Oceanologia)**, desenvolvido em parceria com o **IFRS Campus Rio Grande** e usado também em atividades com os alunos do curso técnico.
 
-![USV OceanEE navegando na Lagoa dos Patos](docs/img/usv-lagoa-dos-patos.jpg)
+![USV navegando na Lagoa dos Patos](docs/img/usv-lagoa-dos-patos.jpg)
 
-*USV OceanEE navegando na Lagoa dos Patos, em frente ao Museu Oceanográfico da FURG.*
+*USV navegando na Lagoa dos Patos, em frente ao Museu Oceanográfico da FURG.*
 
 ## Sistema
 
@@ -19,21 +19,22 @@ Barco não tripulado (USV) da **FURG (Oceanologia)**, desenvolvido em parceria c
 - **Navegação:** GPS e bússola nas portas GPS e I2C
 - **Energia:** módulo de potência na porta POWER
 
-## Guia do barco (comece por aqui)
+## Documentação da equipe (comece por aqui)
 
-O [**Guia do USV OceanEE**](docs/guia/README.md) explica, em linguagem simples e com gráficos e diagramas:
+A [**documentação da equipe**](docs/README.md) descreve o sistema, o ensaio de 17/12/2026 e as melhorias propostas, em formato de relatório técnico. Para ler ou compartilhar, use o PDF: [`docs/USV_documentacao.pdf`](docs/USV_documentacao.pdf).
 
-1. [O que é failsafe](docs/guia/01-failsafe.md)
-2. [Responsividade, potência e consumo](docs/guia/02-responsividade-potencia-consumo.md)
-3. [Bateria LiFePO4 e failsafe de bateria](docs/guia/03-bateria-failsafe.md)
-4. [Chave SwD: troca de modos](docs/guia/04-swd-modos.md)
-5. [Chave SwA: limitador de potência](docs/guia/05-swa-limitador.md)
-6. [Diagramas de blocos e fluxogramas](docs/guia/06-diagramas.md)
-7. [Ocorrência de 17/12: o rádio "parou"](docs/guia/07-ocorrencia-17-12.md)
+1. [Apresentação do sistema](docs/01-apresentacao-do-sistema.md): diagrama de blocos, rádio FS-i6 (SwA, SwD, stick direito) e caixa estanque
+2. [Modos Normal, HOLD e RTL](docs/02-modos-normal-hold-rtl.md): fluxograma e failsafes das versões v2, v5 e v6
+3. [Testes e constatações](docs/03-testes-e-constatacoes.md): o que foi observado no ensaio de 17/12/2026
+4. [Análise de resultados](docs/04-analise-de-resultados.md): era esperado? por quê? demandas D1 a D6
+5. [Melhorias propostas](docs/05-melhorias-propostas.md): hipóteses v5 e v6, montagem, antenas e passo a passo
 
 ## Arquivos
 
 - [`parametros/`](parametros/): arquivos `.param` do Mission Planner. A tabela de versões está em [`parametros/VERSOES.md`](parametros/VERSOES.md). Em uso: **`usv_joystick_direito.param` (v2)**, testada na água em 17/12. Propostas para teste: v5 (`usv_final_gcs.param`) e v6 (`usv_swa_bateria.param`).
-- [`docs/notas-pixhawk-rc.md`](docs/notas-pixhawk-rc.md): notas técnicas de trabalho (hardware, montagem, decisões e pendências).
-- [`docs/graficos/`](docs/graficos/): gráficos usados no guia e nas notas (arrancada, inversão, corrente, rampa por versão, SwA e bateria).
-- [`docs/links.md`](docs/links.md): links do diagrama de blocos e do relatório.
+- [`docs/img/`](docs/img/): figuras e gráficos da documentação.
+- [`docs/fontes/`](docs/fontes/): scripts que geram diagramas, fluxograma, gráficos e o PDF (`python3 docs/fontes/gerar_pdf.py`).
+
+> O guia anterior (capítulos 01 a 07, de 17/12) foi substituído por esta documentação. Ele continua guardado na tag [`guia-antigo-2026-12-17`](../../tree/guia-antigo-2026-12-17).
+>
+> Algumas fotos de componentes no diagrama de blocos e no rádio vêm de anúncios do AliExpress, para uso interno da equipe. Trocar por fotos próprias antes de publicar.

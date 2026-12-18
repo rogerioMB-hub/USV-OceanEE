@@ -1,6 +1,6 @@
 # Versões dos arquivos de parâmetros
 
-Veja também: [notas do projeto](../docs/notas-pixhawk-rc.md) · [gráficos](../docs/graficos/) · [links (diagrama e relatório)](../docs/links.md)
+Veja também: [documentação da equipe](../docs/README.md) · [PDF](../docs/USV_documentacao.pdf)
 
 Ficam no repositório só as quatro versões importantes: a **original** (v1), a **em uso** (v2, testada na água), a **proposta 1** pós-ensaio (v5) e a **proposta 2** (v6). As intermediárias (v0, v3, v4 e uma v7 de bateria, já incorporada à v6) foram removidas e continuam no histórico do git. Todos os arquivos têm no topo um cabeçalho (linhas com `#`) com versão, descrição e o que mudou; o Mission Planner ignora essas linhas.
 
@@ -58,5 +58,5 @@ O ArduRover não tem uma função de canal que altere o `MOT_THR_MAX` durante a 
 
 - O limite vale só em **Manual**. Em Auto e RTL, o teto continua sendo o `MOT_THR_MAX` = 100.
 - O failsafe de rádio não muda: o valor gravado no receptor (~900 µs) continua abaixo do `FS_THR_VALUE` = 950. Grave o failsafe com a SwA em 100%.
-- Pelo modelo de hélice (corrente ∝ comando³), a 80% de comando a corrente fica em cerca de **51%** da corrente a 100%. Ver o [gráfico de corrente](../docs/graficos/grafico_3_corrente.png) e a [análise nas notas](../docs/notas-pixhawk-rc.md#atenção-corrente-com-mot_thr_max--100).
+- Pelo modelo de hélice (corrente ∝ comando³), a 80% de comando a corrente fica em cerca de **51%** da corrente a 100%. Ver o [gráfico de corrente](../docs/img/grafico_3_corrente.png) e a análise no [capítulo 4](../docs/04-analise-de-resultados.md).
 - Antes da água, teste em bancada com o barco preso: confira na tela *Dados de Voo* que o CH2 vai só até ~1100/1900 com a SwA em 80%.
