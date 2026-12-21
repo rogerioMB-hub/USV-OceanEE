@@ -1,6 +1,6 @@
 # USV
 
-Barco não tripulado (USV) da **FURG (Oceanologia)**, desenvolvido em parceria com o **IFRS Campus Rio Grande** 
+Barco não tripulado (USV) da **FURG (Oceanologia e Engenharia Mecânica)**, desenvolvido em parceria com o **IFRS Campus Rio Grande** 
 
 ![USV navegando na Lagoa dos Patos](docs/img/usv-lagoa-dos-patos.jpg)
 
